@@ -20,6 +20,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-utils.follows = "flake-utils";
     };
+    zoom = {
+      url = "github:use-mini/zoom";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
   };
 
   outputs =
@@ -30,6 +35,7 @@
       dcd,
       todo,
       goto,
+      zoom,
     }:
     flake-utils.lib.eachDefaultSystem (system: {
       packages = {
@@ -37,6 +43,8 @@
         dc = dcd.packages.${system}.dc;
         todo = todo.packages.${system}.todo;
         goto = goto.packages.${system}.goto;
+        zoom = zoom.packages.${system}.zoom;
+        um-zoom = zoom.packages.${system}.um-zoom;
       };
     });
 }
